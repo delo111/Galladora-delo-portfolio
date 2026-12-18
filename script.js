@@ -59,9 +59,8 @@ if (document.getElementById("map") && window.L) {
     ["Kilay Camp Site", 8.417328, 124.897954]
   ];
   const map = L.map("map");
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-    subdomains: "abcd",
-    attribution: "© OpenStreetMap contributors © CARTO"
+   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+    attribution: "Tiles © Esri"
   }).addTo(map);
   places.forEach(([name, lat, lng]) => L.marker([lat, lng]).addTo(map).bindPopup(name));
   map.fitBounds(places.map(p => [p[1], p[2]]), { padding: [30, 30] });
